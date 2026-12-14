@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logotipo: pizza entera vista desde arriba (borde, queso y pepperonis). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <path
+        android:fillColor="#D9822B"
+        android:pathData="M6,60 a54,54 0 1,0 108,0 a54,54 0 1,0 -108,0" />
+    <path
+        android:fillColor="#F4B942"
+        android:pathData="M14,60 a46,46 0 1,0 92,0 a46,46 0 1,0 -92,0" />
+    <path
+        android:fillColor="#C0392B"
+        android:pathData="M35,45 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0" />
+    <path
+        android:fillColor="#C0392B"
+        android:pathData="M68,40 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0" />
+    <path
+        android:fillColor="#C0392B"
+        android:pathData="M81,68 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0" />
+    <path
+        android:fillColor="#C0392B"
+        android:pathData="M53,65 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0" />
+    <path
+        android:fillColor="#C0392B"
+        android:pathData="M33,80 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0" />
+    <path
+        android:fillColor="#C0392B"
+        android:pathData="M65,92 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0" />
+</vector>

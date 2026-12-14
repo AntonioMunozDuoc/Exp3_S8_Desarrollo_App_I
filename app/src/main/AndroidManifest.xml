@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Permisos que usa la app -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+
+    <!-- Permiso propio: quien quiera leer los pedidos por el Content Provider debe declararlo. -->
+    <permission
+        android:name="cl.pizzeria.app.permission.LEER_PEDIDOS"
+        android:description="@string/permiso_leer_pedidos_descripcion"
+        android:label="@string/permiso_leer_pedidos_titulo"
+        android:protectionLevel="dangerous" />
+
+    <application
+        android:name=".PizzeriaApplication"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.PizzeriaApp">
+
+        <!-- ACTIVITIES -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Intent Filter: se abre desde un enlace externo de confirmación, por ejemplo pizzeria://pedido/2 -->
+        <activity
+            android:name=".PedidosActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:host="pedido"
+                    android:scheme="pizzeria" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".NuevoPedidoActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ClientesActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ProductosActivity"
+            android:exported="false" />
+        <activity
+            android:name=".RepartidoresActivity"
+            android:exported="false" />
+
+        <!-- SERVICE: avisos automáticos al cliente en segundo plano (foreground service de sincronización) -->
+        <service
+            android:name=".servicio.SeguimientoPedidosService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <!-- CONTENT PROVIDER: comparte los pedidos con otras apps, protegido por el permiso LEER_PEDIDOS -->
+        <provider
+            android:name=".proveedor.PedidosProvider"
+            android:authorities="cl.pizzeria.app.provider"
+            android:exported="true"
+            android:readPermission="cl.pizzeria.app.permission.LEER_PEDIDOS" />
+
+        <!-- BROADCAST RECEIVER: sincroniza al conectarse a Wi-Fi (WIFI_CONECTADO) o a mano (SINCRONIZAR) -->
+        <receiver
+            android:name=".receptor.ConexionWifiReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="cl.pizzeria.app.action.WIFI_CONECTADO" />
+                <action android:name="cl.pizzeria.app.action.SINCRONIZAR" />
+            </intent-filter>
+        </receiver>
+    </application>
+
+</manifest>
